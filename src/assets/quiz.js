@@ -49,6 +49,7 @@
   var state = {
     topics: [],
     settings: { topicIds: [], count: '20', shuffle: true },
+    countChoice: null, // počet otázek naposledy zvolený uživatelem; jeho volba může být dočasně skrytá
     run: null // { items: [{ q, order }], index, score, answers: [], evaluated }
   };
 
@@ -115,6 +116,7 @@
         '<span class="count">' + t.questions.length + '</span>' +
         '</label>';
     }).join('');
+    state.countChoice = $('#start-form input[name="count"]:checked').value;
     updateStartSummary();
   }
 
@@ -127,12 +129,29 @@
     };
   }
 
+  // Počty, které nejsou menší než počet dostupných otázek, by znamenaly totéž co „Všechny“, proto se skryjí.
+  // Skrytá volba uživatele se zatím nahradí „Všechny“ a vrátí se, jakmile je vybraných otázek zase dost.
+  // Vrací hodnotu zaškrtnuté volby.
+  function syncCountChips(available) {
+    var all = null;
+    var chosen = null;
+    $all('#start-form input[name="count"]').forEach(function (r) {
+      if (r.value === 'all') all = r;
+      else r.closest('.chip').hidden = +r.value >= available;
+      if (r.value === state.countChoice) chosen = r;
+    });
+    var checked = chosen.closest('.chip').hidden ? all : chosen;
+    checked.checked = true;
+    return checked.value;
+  }
+
   function updateStartSummary() {
     readSettings();
     var s = state.settings;
     var available = state.topics.reduce(function (a, t) {
       return a + (s.topicIds.indexOf(t.id) !== -1 ? t.questions.length : 0);
     }, 0);
+    s.count = syncCountChips(available);
     var n = s.count === 'all' ? available : Math.min(+s.count, available);
     var summary = $('#start-summary');
     var btn = $('#start-btn');
@@ -345,7 +364,10 @@
   // ===== Obsluha událostí =====
   function bindEvents() {
     var startForm = $('#start-form');
-    startForm.addEventListener('change', updateStartSummary);
+    startForm.addEventListener('change', function (e) {
+      if (e.target.name === 'count') state.countChoice = e.target.value;
+      updateStartSummary();
+    });
     startForm.addEventListener('submit', function (e) {
       e.preventDefault();
       readSettings();
