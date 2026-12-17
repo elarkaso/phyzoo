@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1513" media="(prefers-color-scheme: dark)">
+<title>phyzoo – procvičování testových otázek</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+{{icons}}
+
+<header class="app-header">
+  <div class="wrap">
+    <h1 class="brand"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg><span>phyzoo</span></h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-icons" aria-hidden="true">
+      <svg class="icon"><use href="#i-heart"/></svg>
+      <svg class="icon leaf"><use href="#i-leaf"/></svg>
+    </div>
+    <div>
+      <h2>Vyberte test k procvičení</h2>
+      <p>{{summary}}</p>
+    </div>
+  </div>
+
+  {{tests}}
+</main>
+</body>
+</html>

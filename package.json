@@ -1,0 +1,8 @@
+{
+  "name": "phyzoo",
+  "private": true,
+  "description": "Procvičování testových otázek zapsaných v Markdownu",
+  "scripts": {
+    "build": "node scripts/build.js"
+  }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1513" media="(prefers-color-scheme: dark)">
+<title>{{title}} – phyzoo</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+{{icons}}
+
+<header class="app-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" title="Všechny testy">
+      <svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg><span>phyzoo</span>
+    </a>
+    <span class="crumb-sep" aria-hidden="true">/</span>
+    <h1>{{title}}</h1>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <!-- Úvodní obrazovka testu -->
+  <section id="screen-start" aria-labelledby="start-title">
+    <div class="hero">
+      <div class="hero-icons" aria-hidden="true">
+        <svg class="icon"><use href="#i-heart"/></svg>
+        <svg class="icon leaf"><use href="#i-leaf"/></svg>
+      </div>
+      <div>
+        <h2 id="start-title" tabindex="-1" data-focus>Procvičte si otázky</h2>
+        <p id="start-intro"></p>
+      </div>
+    </div>
+
+    <form id="start-form" novalidate>
+      <fieldset class="card">
+        <legend>Témata</legend>
+        <div class="check-list" id="topic-list"></div>
+        <button type="button" class="link-btn" id="toggle-topics">Zrušit výběr</button>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>Počet otázek</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="count" value="10"><span>10</span></label>
+          <label class="chip"><input type="radio" name="count" value="20" checked><span>20</span></label>
+          <label class="chip"><input type="radio" name="count" value="30"><span>30</span></label>
+          <label class="chip"><input type="radio" name="count" value="all"><span>Všechny</span></label>
+        </div>
+      </fieldset>
+
+      <div class="card">
+        <label class="switch-row">
+          <span class="label-text">Míchat pořadí odpovědí
+            <span class="desc">Písmena možností se přeznačí podle nového pořadí.</span>
+          </span>
+          <input type="checkbox" class="switch" role="switch" name="shuffle" checked>
+        </label>
+      </div>
+
+      <p class="summary" id="start-summary" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="start-btn">Spustit test</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Obrazovka s otázkou (vykresluje se dynamicky) -->
+  <section id="screen-quiz" aria-label="Test" hidden></section>
+
+  <!-- Výsledková obrazovka (vykresluje se dynamicky) -->
+  <section id="screen-results" aria-labelledby="results-title" hidden></section>
+</main>
+
+<!-- Otázky vygenerované buildem z tests/*.md -->
+<script type="application/json" id="test-data">{{data}}</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>
