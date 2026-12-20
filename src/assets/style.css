@@ -22,8 +22,6 @@
   --bad: #b72f37;
   --warn: #8a5706;
   --info: #246294;
-  --stag: url("stag.webp");
-  --fox: url("fox.webp");
   --radius: 18px;
   --gutter: clamp(16px, 4vw, 32px);
   --pad: clamp(18px, 3vw, 28px);
@@ -48,8 +46,6 @@
   --bad: #ff9599;
   --warn: #ffcf7e;
   --info: #92cdff;
-  --stag: url("stag-night.webp");
-  --fox: url("fox-night.webp");
 }
 :root, .palette [value="forest"] { --primary: var(--forest); }
 [data-theme="ocean"], .palette [value="ocean"] { --primary: var(--ocean); }
@@ -125,25 +121,48 @@ main.wrap { padding-block: clamp(28px, 4vw, 48px) 48px; }
 .mode label:hover { color: var(--primary); }
 
 /* Rozcestník */
-main.catalog { padding-top: clamp(36px, 5vw, 72px); }
-.catalog h1 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.045em; }
-.catalog-summary { color: var(--muted); margin-top: 8px; font-size: 1.0625rem; word-spacing: .06em; }
+main.catalog { padding-top: clamp(20px, 3vw, 32px); }
+.catalog-banner {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius);
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: clamp(176px, 27vw, 292px); padding: clamp(20px, 5vw, 56px);
+  background: linear-gradient(110deg, #fff1cd, #ffc686 65%); color: #381e15;
+}
+.catalog-banner::before {
+  --edge: right;
+  content: ""; position: absolute; inset: 0 0 0 20%; z-index: -1;
+  background: url("fox.webp") center 25% / cover no-repeat;
+  mask-image: linear-gradient(to var(--edge), transparent, #000 40%);
+}
+[data-mode="dark"] .catalog-banner {
+  background: linear-gradient(110deg, #071b28, #194a5a 65%); color: #f3fbff;
+}
+[data-mode="dark"] .catalog-banner::before {
+  /* Jelen je v předloze vlevo, kde je na banneru nadpis. */
+  --edge: left;
+  background-image: url("stag-night.webp"); transform: scaleX(-1);
+}
+.catalog h1 { max-width: max(5em, 42%); font-size: clamp(2rem, 4.7vw, 3.25rem); letter-spacing: -.045em; }
+.catalog-summary { margin-top: 8px; font-size: clamp(.875rem, 1.8vw, 1.125rem); font-weight: 550; opacity: .82; }
 .test-list {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px;
-  list-style: none; padding: 0; margin: clamp(24px, 3vw, 36px) 0 0;
+  list-style: none; padding: 0; margin: clamp(20px, 3vw, 26px) 0 0;
 }
 .test-card {
-  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  container-type: inline-size; display: flex; flex-direction: column; height: 100%; overflow: hidden;
   transition: box-shadow .18s, border-color .18s;
 }
-.test-card::before { content: ""; aspect-ratio: 5 / 2; background: var(--stag) center / cover; }
-.test-list li:nth-child(even) .test-card::before { background-image: var(--fox); }
-.test-card > * { margin-inline: var(--pad); }
-.test-card h2 { font-size: clamp(1.3125rem, 2.5vw, 1.5625rem); margin-top: calc(var(--pad) - 2px); }
-.test-desc { color: var(--muted); margin-top: 8px; text-wrap: pretty; }
+.test-card h2 {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  min-height: 40cqi; padding: var(--pad); font-size: clamp(1.125rem, 5.85cqi, 2.25rem);
+  background: var(--soft);
+}
+.test-card h2:has(img) { padding-right: 50%; color: white; background: #102830; }
+.test-card img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.test-desc { color: var(--muted); margin: 20px var(--pad) 0; text-wrap: pretty; }
 .test-meta {
   display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap;
-  margin-top: auto; padding-block: 26px 22px; font-size: .9375rem; font-weight: 550;
+  margin: auto var(--pad) 0; padding-block: 18px 22px; font-size: .9375rem; font-weight: 550;
 }
 .test-meta span { display: inline-flex; align-items: center; gap: 7px; }
 .test-meta .icon { color: var(--muted); }
@@ -266,7 +285,6 @@ summary { padding: 18px var(--pad); font-weight: 650; cursor: pointer; }
   .brand { font-size: 1.375rem; gap: 6px; }
   .brand .icon { width: 26px; height: 26px; }
   .test-list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .catalog-summary { font-size: 1rem; margin-top: 5px; }
   .test-meta { padding-block: 18px; gap: 6px 15px; font-size: .875rem; }
   .test-go { width: 38px; height: 38px; }
   .btn-grid .wide { flex-basis: 100%; }
@@ -285,6 +303,8 @@ summary { padding: 18px var(--pad); font-weight: 650; cursor: pointer; }
   .option { padding: 14px; column-gap: 9px; }
 }
 @media (max-width: 500px) {
+  .catalog-banner::before { mask-image: linear-gradient(to var(--edge), transparent 16%, #000 58%); }
+  .catalog-summary { opacity: 1; }
   #appearance { gap: 10px; }
   .palette { padding-right: 10px; }
   .palette input { width: 27px; height: 36px; }
@@ -302,6 +322,7 @@ summary { padding: 18px var(--pad); font-weight: 650; cursor: pointer; }
 }
 @media (max-width: 370px) {
   :root { --gutter: 12px; --pad: 14px; }
+  .catalog-banner::before { left: 27%; }
   .brand { font-size: 1.1875rem; gap: 4px; }
   .brand .icon { width: 22px; height: 22px; }
   .palette { padding-right: 0; }

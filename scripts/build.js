@@ -64,8 +64,10 @@ function loadTests() {
 }
 
 function renderTestCard({ slug, test, total }) {
+  const cover = `assets/covers/${slug}.webp`;
+  const image = fs.existsSync(path.join(SRC, cover)) ? `<img src="${cover}" alt="">` : '';
   return `<li><a class="card test-card" href="${slug}.html">` +
-    `<h2>${escHtml(test.title)}</h2>` +
+    `<h2>${image}${escHtml(test.title)}</h2>` +
     (test.description ? `<p class="test-desc">${escHtml(test.description)}</p>` : '') +
     '<div class="test-meta">' +
       '<span><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>' +

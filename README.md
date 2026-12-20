@@ -12,6 +12,8 @@ V záhlaví můžete přepínat světlý a tmavý režim a vybírat z pěti bare
 
 Adresa testu vzniká z názvu souboru: `tests/fyziologie-zvirat-2.md` → `/fyziologie-zvirat-2.html`.
 
+Na kartu testu můžete přidat ilustraci se stejným názvem jako v adrese, například `src/assets/covers/fyziologie-zvirat-2.webp` (poměr stran 5 : 2). Motiv umístěte vpravo, přes tmavou levou polovinu se automaticky doplní název testu z Markdownu.
+
 Najde-li build v testu chybu, vypíše `soubor:řádek: popis` a skončí neúspěchem, takže se rozbitý test nenasadí.
 
 Náhled bez serveru: po buildu otevřete `dist/index.html` v prohlížeči.
