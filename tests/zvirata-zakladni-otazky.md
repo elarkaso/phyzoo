@@ -1,5 +1,7 @@
 # Zvířata – základní otázky
 
+Zařazení živočichů do skupin, stavba těla a způsob života jednotlivých druhů.
+
 Zkušební test se základními otázkami o zvířatech, slouží k ověření přidávání nových testů. Celkem **10 otázek**. Všechny jsou typu „vyberte jednu nebo více možností“.
 
 ## Obsah

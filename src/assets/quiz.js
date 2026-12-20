@@ -106,9 +106,6 @@
 
   // ===== Úvodní obrazovka =====
   function renderStart() {
-    var total = state.topics.reduce(function (a, t) { return a + t.questions.length; }, 0);
-    $('#start-intro').textContent = total + ' ' + questionsWord(total) + ' ze ' + state.topics.length +
-      ' témat. Vyberte, co chcete procvičit.';
     $('#topic-list').innerHTML = state.topics.map(function (t) {
       return '<label class="check-row">' +
         '<input type="checkbox" name="topic" value="' + t.id + '" checked>' +
@@ -159,7 +156,7 @@
       summary.textContent = 'Vyberte alespoň jedno téma.';
       btn.disabled = true;
     } else {
-      summary.textContent = 'Test bude mít ' + n + ' ' + questionsWord(n) + ' (k dispozici ' + available + ').';
+      summary.textContent = n + ' ' + questionsWord(n) + (n < available ? ' z ' + available : '');
       btn.disabled = false;
     }
     var allChecked = s.topicIds.length === state.topics.length;
@@ -187,11 +184,9 @@
     screens.quiz.innerHTML =
       '<div class="quiz-top">' +
         '<div class="quiz-meta">' +
-          '<div>' +
-            '<p class="counter" id="q-counter">Otázka ' + n + ' / ' + total + '</p>' +
-            '<p class="score" id="q-score">Skóre: ' + run.score + ' / ' + run.index + '</p>' +
-          '</div>' +
-          '<button type="button" class="btn btn-ghost" id="quit-btn">Ukončit test</button>' +
+          '<p class="counter" id="q-counter">Otázka ' + n + ' / ' + total + '</p>' +
+          '<p class="score" id="q-score">Skóre: ' + run.score + ' / ' + run.index + '</p>' +
+          '<button type="button" class="link-btn" id="quit-btn">Ukončit test</button>' +
         '</div>' +
         '<div class="progress" role="progressbar" aria-labelledby="q-counter" aria-valuemin="0" aria-valuemax="' + total +
           '" aria-valuenow="' + n + '"><span style="width:' + (n / total * 100).toFixed(2) + '%"></span></div>' +
@@ -199,9 +194,9 @@
       '<form id="quiz-form" novalidate>' +
         '<fieldset class="question" aria-labelledby="q-text" aria-describedby="q-hint">' +
           '<p class="eyebrow">' + esc(topic.title) + ' · č. ' + q.num + '</p>' +
-          '<h2 class="q-text" id="q-text" tabindex="-1" data-focus>' + esc(q.text) +
-            (q.variant ? ' <span class="tag">varianta</span>' : '') + '</h2>' +
-          '<p class="hint" id="q-hint"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Vyberte jednu nebo více možností</p>' +
+          '<h1 class="q-text" id="q-text" tabindex="-1" data-focus>' + esc(q.text) +
+            (q.variant ? ' <span class="tag">varianta</span>' : '') + '</h1>' +
+          '<p class="hint" id="q-hint">Vyberte jednu nebo více možností.</p>' +
           '<div class="options">' + optionsHtml + '</div>' +
         '</fieldset>' +
         '<div id="feedback" class="feedback" role="status" aria-live="polite"></div>' +
@@ -214,6 +209,7 @@
     var fb = $('#feedback');
     fb.className = 'feedback ' + cls;
     fb.textContent = text;
+    if (text) fb.scrollIntoView({ block: 'nearest' });
   }
 
   // Vyhodnocení aktuální otázky
@@ -255,9 +251,6 @@
     var correctLetters = item.order
       .map(function (oi, pos) { return q.options[oi].correct ? LETTERS[pos] : null; })
       .filter(Boolean).join(', ');
-    if (ok) setFeedback('✓ Správně! Získáváte 1 bod.', 'is-ok');
-    else setFeedback('✗ Špatně – 0 bodů. Správná odpověď: ' + correctLetters + '.', 'is-bad');
-
     // Poznámky k otázce se ukazují až po vyhodnocení
     $('#notes').innerHTML = q.notes.map(function (note) {
       var kind = note.indexOf('⚠') === 0 ? 'warn' : 'info';
@@ -268,6 +261,9 @@
     var btn = $('#main-btn');
     btn.textContent = run.index + 1 < run.items.length ? 'Další otázka' : 'Zobrazit výsledky';
     btn.focus({ preventScroll: true });
+
+    if (ok) setFeedback('✓ Správně! Získáváte 1 bod.', 'is-ok');
+    else setFeedback('✗ Špatně – 0 bodů. Správná odpověď: ' + correctLetters + '.', 'is-bad');
   }
 
   function nextQuestion() {
@@ -333,8 +329,7 @@
 
     screens.results.innerHTML =
       '<div class="card score-card">' +
-        '<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>' +
-        '<h2 id="results-title" tabindex="-1" data-focus>Výsledek testu</h2>' +
+        '<h1 id="results-title" tabindex="-1" data-focus>Výsledek testu</h1>' +
         '<p class="score-value">' + run.score + ' / ' + total + ' <span class="pct">' + pct + ' %</span></p>' +
         '<div class="progress meter" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
         '<p class="verdict">' + verdictFor(pct) + '</p>' +
@@ -347,7 +342,7 @@
         '<button type="button" class="btn btn-secondary" data-action="settings">Změnit nastavení</button>' +
       '</div>' +
       '<p class="notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>' +
-        '<span>Výsledek se nikam neukládá. Pokud si ho chcete ponechat, udělejte si screenshot této obrazovky.</span></p>';
+        '<span>Výsledek se neukládá. Můžete si ho uchovat snímkem obrazovky.</span></p>';
 
     showScreen('results');
     focusHeading('results');

@@ -1,4 +1,6 @@
-# Fyziologie zvířat II – otázky z cvičných testů
+# Fyziologie zvířat II
+
+Trávení, metabolismus a rozmnožování zvířat v otázkách z cvičných testů.
 
 Otázky jsou vytažené z fotek Moodle testů (ZS 26/27), bez duplicit. Celkem **201 otázek**. Všechny jsou typu „vyberte jednu nebo více možností“.
 

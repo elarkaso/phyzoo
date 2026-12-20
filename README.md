@@ -2,6 +2,8 @@
 
 Platforma pro procvičování testových otázek. Každý Markdown soubor ve složce `tests/` je jeden test; úvodní stránka je rozcestník se všemi testy.
 
+V záhlaví můžete přepínat světlý a tmavý režim a vybírat z pěti barevných motivů i během testu. Výchozí režim se řídí systémem. Vlastní volbu si prohlížeč pamatuje i při další návštěvě.
+
 ## Přidání testu
 
 1. Vložte soubor `.md` do složky `tests/` (formát níže).

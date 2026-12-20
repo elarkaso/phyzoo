@@ -64,16 +64,17 @@ function loadTests() {
 }
 
 function renderTestCard({ slug, test, total }) {
-  return '<li class="card test-card">' +
-    `<h3><a href="${slug}.html">${escHtml(test.title)}</a></h3>` +
+  return `<li><a class="card test-card" href="${slug}.html">` +
+    `<h2>${escHtml(test.title)}</h2>` +
     (test.description ? `<p class="test-desc">${escHtml(test.description)}</p>` : '') +
-    `<p class="test-meta">${plural(total, 'otázka', 'otázky', 'otázek')} · ` +
-      `${plural(test.topics.length, 'téma', 'témata', 'témat')}</p>` +
-    '<ul class="topic-tags" aria-label="Témata">' +
-      test.topics.map((t) => `<li>${escHtml(t.title)}</li>`).join('') +
-    '</ul>' +
-    '<span class="test-go" aria-hidden="true">Spustit test →</span>' +
-    '</li>';
+    '<div class="test-meta">' +
+      '<span><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>' +
+        plural(total, 'otázka', 'otázky', 'otázek') + '</span>' +
+      '<span><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>' +
+        plural(test.topics.length, 'téma', 'témata', 'témat') + '</span>' +
+      '<span class="test-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>' +
+    '</div>' +
+    '</a></li>';
 }
 
 function build() {
@@ -85,7 +86,7 @@ function build() {
   tests.sort((a, b) => a.test.title.localeCompare(b.test.title, 'cs'));
 
   const readSrc = (name) => fs.readFileSync(path.join(SRC, name), 'utf8');
-  const icons = readSrc('icons.svg').trim();
+  const shared = { icons: readSrc('icons.svg').trim(), header: readSrc('header.html').trim() };
   const testTemplate = readSrc('test.html');
 
   fs.rmSync(DIST, { recursive: true, force: true });
@@ -93,7 +94,7 @@ function build() {
 
   for (const t of tests) {
     fs.writeFileSync(path.join(DIST, t.slug + '.html'), render(testTemplate, {
-      icons,
+      ...shared,
       title: escHtml(t.test.title),
       data: jsonForScript(toClientData(t.test))
     }));
@@ -103,7 +104,7 @@ function build() {
 
   const questionTotal = tests.reduce((n, t) => n + t.total, 0);
   fs.writeFileSync(path.join(DIST, 'index.html'), render(readSrc('index.html'), {
-    icons,
+    ...shared,
     summary: tests.length
       ? `${plural(tests.length, 'test', 'testy', 'testů')} · ${plural(questionTotal, 'otázka', 'otázky', 'otázek')} celkem`
       : 'Zatím tu nejsou žádné testy.',
